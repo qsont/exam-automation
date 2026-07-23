@@ -7,12 +7,10 @@ from playwright.async_api import async_playwright, Page
 
 from browser.connection import connect_cdp
 from capture.questions import find_question_cards
-from capture.dom import get_card, get_question, get_mark_scheme, click_mark_scheme_btn, keypress_esc, clone_mark_scheme_element, remove_cloned_mark_scheme
-from capture.screenshot import screenshot_question, screenshot_mark_scheme
+from capture.dom import get_card, get_question, get_mark_scheme, traverse_and_screenshot_items, click_mark_scheme_btn, click_expand_btn, keypress_esc, clone_mark_scheme_element, remove_cloned_mark_scheme
+from capture.screenshot import screenshot_question
 
 from document.builder import doc_builder
-
-
 
 # Configuration (loaded from .env) 
 ENDPOINT_URL  = config("ENDPOINT_URL")
@@ -39,9 +37,12 @@ async def capture_question_card(page: Page, uuid: str, index: int, output_dir: P
     await screenshot_question(output_dir, q_num, question)
 
     await click_mark_scheme_btn(card)
+    await click_expand_btn(page)
+    
     await clone_mark_scheme_element(page)
-    mark_scheme = await get_mark_scheme(page)
-    await screenshot_mark_scheme(output_dir, q_num, mark_scheme)
+    mark_scheme_children = await get_mark_scheme(page)
+    # await screenshot_mark_scheme(output_dir, q_num, mark_scheme_children, page)
+    await traverse_and_screenshot_items(output_dir, q_num, mark_scheme_children, page)
     await remove_cloned_mark_scheme(page)
 
     await keypress_esc(page)

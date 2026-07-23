@@ -1,3 +1,6 @@
+import re
+from pathlib import Path
+
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 
@@ -150,11 +153,21 @@ def create_mark_scheme(doc, path, index):
   mark_scheme_label_run.font.size = Pt(11)
   mark_scheme_label_run.font.color.rgb = RGBColor(0x1E, 0x3A, 0x8A)
  
-  # For loop here when logic for splitting mark scheme is done
-  # Put logic of inserting image here
-  mark_scheme_img = doc.add_paragraph()
-  mark_scheme_img_run = mark_scheme_img.add_run()
-  mark_scheme_img_run.font.size = Pt(10)
-  mark_scheme_img_run.add_picture(str(f"{path.parent}\\q{index:02d}_answer.png"), width=Inches(5))
+  file_name_pattern = re.compile(fr"^q{index:02d}_answer_[0-9]+(_[0-9]+)*\.[^.]+$")
+  matching_files = list(set(
+      file for file in path.parent.glob("*") 
+      if file_name_pattern.match(file.name)
+  ))
+  
+  matching_files.sort(key=natural_sort_key)
+  
+  for file in matching_files:
+    mark_scheme_img = doc.add_paragraph()
+    mark_scheme_img_run = mark_scheme_img.add_run()
+    mark_scheme_img_run.font.size = Pt(10)
+    mark_scheme_img_run.add_picture(str(file), width=Inches(6.3))
  
   white_space(doc, space_before=12, isCentered=False)
+  
+def natural_sort_key(f):
+    return [int(n) for n in re.findall(r'[0-9]+', f.stem)]
