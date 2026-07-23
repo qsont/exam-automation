@@ -49,8 +49,8 @@ def doc_builder(path: Path, properties: dict, withMarkScheme: bool = True):
   paper_and_type = f"_{properties['paper_and_type']}_" if properties['paper_and_type'] else ""
     
   save_dir = (
-    f'{BASE_DIR}\\{properties["subject"]}\\{properties["topic"]}\\{paper_and_type}\\{properties['subject']}_{properties['topic']}{paper_and_type}Topic Questions and Mark Scheme.docx' if withMarkScheme 
-    else f'{BASE_DIR}\\{properties["subject"]}\\{properties["topic"]}\\{paper_and_type}\\{properties['subject']}_{properties['topic']}{paper_and_type}Questions Only.docx')
+    f'{BASE_DIR}\\{properties["subject"]}\\{properties["topic"]}\\{properties['paper_and_type']}\\{properties['subject']}_{properties['topic']}{paper_and_type}Topic Questions and Mark Scheme.docx' if withMarkScheme 
+    else f'{BASE_DIR}\\{properties["subject"]}\\{properties["topic"]}\\{properties['paper_and_type']}\\{properties['subject']}_{properties['topic']}{paper_and_type}Questions Only.docx')
   
   if not Path(save_dir).parent.is_dir(): 
     print("Path doesn't exist. Creating directory...")
