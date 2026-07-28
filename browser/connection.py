@@ -1,7 +1,7 @@
 import sys
 
 async def connect_cdp(p, endpoint_url):
-  print("\n✨  Just a simple Python automation made with slop")
+  print("\n✨  Just a simple Python automation tool")
   print("🔗  Connecting to \033[0;33m Chromium-based browser's\033[0m debug session...")
   try:
       browser = await p.chromium.connect_over_cdp(endpoint_url)
