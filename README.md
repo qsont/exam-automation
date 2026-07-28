@@ -110,7 +110,7 @@ https://github.com/user-attachments/assets/48ba136b-d53e-4003-afd9-c3bc5ffcee42
 ## Run
 
 ```bash
-python first_test.py
+python .\main.py
 ```
 
 Press **ENTER** when the target page is ready. Screenshots will be written into the output folder (`OUTPUT_DIR`) configured in `.env`. If `OUTPUT_DIR` is blank, the script will ask you for a folder name and save into `outputs/<name>`.
