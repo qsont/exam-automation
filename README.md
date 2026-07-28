@@ -71,7 +71,7 @@ This is the time I spent on making each file manually on Google Docs:
 
 And here's a video demo on the automated process:
 
----
+https://github.com/user-attachments/assets/48ba136b-d53e-4003-afd9-c3bc5ffcee42
 
 ## How I set it up
 
